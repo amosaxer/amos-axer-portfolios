@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amos Axer: student developer. Websites, GitHub projects and more. Contact me on WhatsApp or email.">
+<title>Amos Axer | Developer Portfolio</title>
+<style>
+  :root {
+    --bg: #0b0f19; --bg2: #111827; --card: #161d2e; --text: #e6edf3; --muted: #94a3b8;
+    --pink: #ff4081; --purple: #7c4dff; --blue: #2196f3; --cyan: #00e5ff; --green: #00e676; --orange: #ff9800;
+    --grad: linear-gradient(135deg, #7c4dff, #ff4081, #ff9800);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .gt { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center;
+        padding: 14px 6%; background: rgba(11,15,25,.88); backdrop-filter: blur(10px); border-bottom: 1px solid #1f2937; }
+  .logo { font-weight: 800; font-size: 1.25rem; }
+  nav ul { display: flex; gap: 20px; list-style: none; }
+  nav ul a { color: var(--muted); font-weight: 600; font-size: .92rem; transition: color .2s; }
+  nav ul a:hover { color: var(--cyan); }
+  @media (max-width: 700px) { nav { flex-direction: column; gap: 6px; padding: 10px 4%; } nav ul { gap: 11px; flex-wrap: wrap; justify-content: center; } nav ul a { font-size: .78rem; } }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+          padding: 150px 20px 70px;
+          background: radial-gradient(circle at 20% 20%, rgba(124,77,255,.35), transparent 45%),
+                      radial-gradient(circle at 80% 30%, rgba(255,64,129,.30), transparent 45%),
+                      radial-gradient(circle at 50% 95%, rgba(0,229,255,.20), transparent 50%), var(--bg); }
+  .photo { width: 170px; height: 170px; border-radius: 50%; padding: 5px; background: var(--grad); margin-bottom: 24px;
+           box-shadow: 0 0 45px rgba(255,64,129,.5); animation: float 4s ease-in-out infinite; position: relative; }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--bg2); }
+  .photo .fallback { display: none; width: 100%; height: 100%; border-radius: 50%; background: var(--bg2); place-items: center; font-size: 4rem; font-weight: 800; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .hero h1 { font-size: clamp(2.3rem, 8vw, 4.4rem); line-height: 1.1; }
+  .typing { font-size: clamp(1.05rem, 3.5vw, 1.5rem); color: var(--cyan); margin: 14px 0 6px; min-height: 2.2rem; font-family: "Courier New", monospace; }
+  .typing::after { content: "|"; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sub { color: var(--muted); max-width: 580px; margin: 8px auto 28px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn { padding: 13px 28px; border-radius: 30px; font-weight: 700; transition: transform .2s; display: inline-block; cursor: pointer; border: 0; font-size: 1rem; font-family: inherit; }
+  .btn:hover { transform: translateY(-4px); }
+  .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(255,64,129,.35); }
+  .btn.ghost { border: 2px solid var(--purple); color: var(--text); background: transparent; }
+  .btn.ghost:hover { background: var(--purple); }
+  .btn.wa { background: #25d366; color: #05220f; }
+
+  section { padding: 90px 6%; max-width: 1150px; margin: 0 auto; }
+  .alt { background: var(--bg2); }
+  .alt > section { margin: 0 auto; }
+  h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin-bottom: 8px; }
+  .line { width: 70px; height: 5px; border-radius: 5px; background: var(--grad); margin-bottom: 40px; }
+
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
+  .about p { color: var(--muted); margin-bottom: 14px; font-size: 1.05rem; }
+  .facts { background: var(--card); border-radius: 16px; padding: 24px; border-left: 5px solid var(--pink); }
+  .facts div { padding: 9px 0; border-bottom: 1px solid #243049; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .facts div:last-child { border: 0; }
+  .facts b { color: var(--cyan); word-break: break-word; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .card { background: var(--card); border-radius: 18px; padding: 26px; border: 1px solid #1f2937; border-top: 4px solid var(--c, var(--purple)); transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(124,77,255,.28); }
+  .card .ico { font-size: 2.2rem; margin-bottom: 10px; }
+  .card h3 { margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 50px; }
+  .top { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
+  .top em { font-style: normal; color: var(--muted); font-size: .85rem; }
+  .bar { background: #1f2937; border-radius: 20px; height: 14px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; border-radius: 20px; transition: width 1.4s ease; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .chip { padding: 8px 18px; border-radius: 30px; font-weight: 700; font-size: .9rem; color: #0b0f19; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .tags span { font-size: .75rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; background: #243049; color: var(--cyan); }
+  .links { display: flex; gap: 16px; font-weight: 700; font-size: .92rem; }
+  .links a { color: var(--pink); } .links a:hover { color: var(--cyan); }
+  .thumb { height: 120px; border-radius: 12px; display: grid; place-items: center; font-size: 3rem; margin-bottom: 16px; }
+
+  .timeline { position: relative; padding-left: 34px; border-left: 3px solid #243049; }
+  .tl { position: relative; margin-bottom: 28px; }
+  .tl::before { content: ""; position: absolute; left: -44px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c); }
+  .tl small { color: var(--orange); font-weight: 700; }
+  .tl p { color: var(--muted); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 34px; align-items: start; }
+  @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+  .c-item { display: flex; align-items: center; gap: 16px; background: var(--card); padding: 18px 20px; border-radius: 14px; margin-bottom: 14px; border-left: 5px solid var(--c); transition: transform .2s; }
+  .c-item:hover { transform: translateX(6px); }
+  .c-item .ico { font-size: 1.8rem; }
+  .c-item small { color: var(--muted); display: block; line-height: 1.2; }
+  .c-item b { word-break: break-all; }
+  form { background: var(--card); padding: 26px; border-radius: 16px; border: 1px solid #1f2937; }
+  label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: .92rem; }
+  input, textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #243049; background: var(--bg); color: var(--text); font-family: inherit; font-size: 1rem; }
+  input:focus, textarea:focus { outline: 2px solid var(--purple); }
+  textarea { min-height: 120px; resize: vertical; }
+  form .btn { margin-top: 18px; width: 100%; }
+
+  footer { text-align: center; padding: 34px 20px; color: var(--muted); border-top: 1px solid #1f2937; font-size: .9rem; }
+  footer b { color: var(--pink); }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+  .reveal.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="logo gt">&lt;Amos Axer /&gt;</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">What I Do</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <div class="photo">
+    <img src="profile.jpg" alt="Amos Axer" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <div class="fallback gt">A</div>
+  </div>
+  <h1>Hi, I'm <span class="gt">Amos Axer</span></h1>
+  <div class="typing" id="typing"></div>
+  <p class="sub">A student developer who builds websites, publishes projects on GitHub, and learns something new every day. Let's build something together.</p>
+  <div class="btns">
+    <a class="btn primary" href="#contact">Hire / Contact Me</a>
+    <a class="btn ghost" href="#projects">See My Work</a>
+    <a class="btn ghost" href="https://github.com/amosaxer" target="_blank" rel="noopener">GitHub 🐙</a>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <h2>About <span class="gt">Me</span></h2>
+  <div class="line"></div>
+  <div class="about">
+    <div>
+      <p>I'm Amos Axer, a student who is passionate about technology. I'm at the start of my developer journey, and I learn by building: I create a project, put it online, and improve it.</p>
+      <p>So far I have set up my GitHub account, written project READMEs, built and published colorful websites with HTML and CSS, and put them live using GitHub Pages.</p>
+      <p>I'm now learning Git commands, JavaScript and Python, with the goal of building a strong portfolio of real projects.</p>
+    </div>
+    <div class="facts">
+      <div><span>👤 Name</span><b>Amos Axer</b></div>
+      <div><span>🎓 Role</span><b>Student Developer</b></div>
+      <div><span>🐙 GitHub</span><b>@amosaxer</b></div>
+      <div><span>📧 Email</span><b>chrismos137@gmail.com</b></div>
+      <div><span>📱 WhatsApp</span><b>0753 587 659</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="alt" id="services">
+  <section class="reveal">
+    <h2>What I <span class="gt">Can Do</span></h2>
+    <div class="line"></div>
+    <div class="grid">
+      <div class="card" style="--c:var(--purple)"><div class="ico">🌐</div><h3>Build Websites</h3><p>Colorful, responsive pages with HTML, CSS and a little JavaScript: portfolios, landing pages and simple sites.</p></div>
+      <div class="card" style="--c:var(--pink)"><div class="ico">🐙</div><h3>GitHub Setup</h3><p>Create repositories, upload and edit files, commit changes, and keep projects organized.</p></div>
+      <div class="card" style="--c:var(--blue)"><div class="ico">📝</div><h3>README &amp; Docs</h3><p>Write professional, eye-catching README files with badges, tables and clear instructions in Markdown.</p></div>
+      <div class="card" style="--c:var(--green)"><div class="ico">🚀</div><h3>Publish Online</h3><p>Put projects live for free using GitHub Pages so anyone can open them with a link.</p></div>
+      <div class="card" style="--c:var(--orange)"><div class="ico">🔧</div><h3>Git Basics</h3><p>Use clone, add, commit, push and pull to manage versions of my work.</p></div>
+      <div class="card" style="--c:var(--cyan)"><div class="ico">🐍</div><h3>Learning Python</h3><p>Currently learning Python to write scripts and small programs. More coming soon.</p></div>
+    </div>
+  </section>
+</div>
+
+<section id="skills" class="reveal">
+  <h2>My <span class="gt">Skills</span></h2>
+  <div class="line"></div>
+  <div class="skills">
+    <div><div class="top"><span>📝 Markdown</span><em>Comfortable</em></div><div class="bar"><span data-w="60" style="background:var(--purple)"></span></div></div>
+    <div><div class="top"><span>🐙 GitHub</span><em>Comfortable</em></div><div class="bar"><span data-w="50" style="background:var(--green)"></span></div></div>
+    <div><div class="top"><span>🌐 HTML &amp; CSS</span><em>Learning</em></div><div class="bar"><span data-w="40" style="background:var(--orange)"></span></div></div>
+    <div><div class="top"><span>🔧 Git</span><em>Learning</em></div><div class="bar"><span data-w="30" style="background:var(--blue)"></span></div></div>
+    <div><div class="top"><span>⚡ JavaScript</span><em>Beginner</em></div><div class="bar"><span data-w="15" style="background:var(--pink)"></span></div></div>
+    <div><div class="top"><span>🐍 Python</span><em>Beginner</em></div><div class="bar"><span data-w="15" style="background:var(--cyan)"></span></div></div>
+  </div>
+  <div class="chips">
+    <span class="chip" style="background:#F05032">Git</span>
+    <span class="chip" style="background:#e6edf3">GitHub</span>
+    <span class="chip" style="background:#E34F26">HTML5</span>
+    <span class="chip" style="background:#1572B6">CSS3</span>
+    <span class="chip" style="background:#F7DF1E">JavaScript</span>
+    <span class="chip" style="background:#3776AB">Python</span>
+    <span class="chip" style="background:#7c4dff">Markdown</span>
+  </div>
+</section>
+
+<div class="alt" id="projects">
+  <section class="reveal">
+    <h2>My <span class="gt">Projects</span></h2>
+    <div class="line"></div>
+    <div class="grid">
+      <div class="card" style="--c:var(--pink)">
+        <div class="thumb" style="background:linear-gradient(135deg,#7c4dff,#ff4081)">🚀</div>
+        <h3>My-first-project</h3>
+        <p>My first GitHub project: a colorful website and a full README with badges, roadmap and workflow diagram. Published with GitHub Pages.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Markdown</span></div>
+        <div class="links">
+          <a href="https://amosaxer.github.io/My-first-project" target="_blank" rel="noopener">Live Site ↗</a>
+          <a href="https://github.com/amosaxer/My-first-project" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--c:var(--cyan)">
+        <div class="thumb" style="background:linear-gradient(135deg,#00e5ff,#2196f3)">💼</div>
+        <h3>This Portfolio</h3>
+        <p>The site you're on right now, built from scratch with animations, a contact form and a responsive layout.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <div class="links">
+          <a href="https://github.com/amosaxer/amos-axer-portfolios" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--c:var(--green); opacity:.8">
+        <div class="thumb" style="background:linear-gradient(135deg,#00e676,#00bcd4)">🐍</div>
+        <h3>Python Project</h3>
+        <p>My first Python program is coming soon.</p>
+        <div class="tags"><span>Python</span><span>Coming Soon</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="journey" class="reveal">
+  <h2>My <span class="gt">Journey</span></h2>
+  <div class="line"></div>
+  <div class="timeline">
+    <div class="tl" style="--c:var(--green)"><small>Done ✅</small><h3>Started with GitHub</h3><p>Created my account and my first repositories.</p></div>
+    <div class="tl" style="--c:var(--blue)"><small>Done ✅</small><h3>Wrote my first README</h3><p>Learned Markdown and built a full, colorful project README.</p></div>
+    <div class="tl" style="--c:var(--purple)"><small>Done ✅</small><h3>Published my first website</h3><p>Built a page with HTML and CSS and put it live with GitHub Pages.</p></div>
+    <div class="tl" style="--c:var(--orange)"><small>In Progress 🔄</small><h3>Building this portfolio</h3><p>Showing my work, skills and contact details in one place.</p></div>
+    <div class="tl" style="--c:var(--pink)"><small>Next ⏳</small><h3>JavaScript &amp; Python</h3><p>Making pages interactive and writing real programs.</p></div>
+    <div class="tl" style="--c:var(--cyan)"><small>Goal 🎯</small><h3>Open source &amp; bigger projects</h3><p>Contribute to real projects and grow my portfolio.</p></div>
+  </div>
+</section>
+
+<div class="alt" id="contact">
+  <section class="reveal">
+    <h2>Get In <span class="gt">Touch</span></h2>
+    <div class="line"></div>
+    <div class="contact-grid">
+      <div>
+        <a class="c-item" style="--c:#25d366" href="tel:0753587659" id="waLink">
+          <span class="ico">📱</span><div><small>WhatsApp / Call</small><b>0753 587 659</b></div>
+        </a>
+        <a class="c-item" style="--c:var(--pink)" href="mailto:chrismos137@gmail.com">
+          <span class="ico">📧</span><div><small>Email</small><b>chrismos137@gmail.com</b></div>
+        </a>
+        <a class="c-item" style="--c:var(--purple)" href="https://github.com/amosaxer" target="_blank" rel="noopener">
+          <span class="ico">🐙</span><div><small>GitHub</small><b>github.com/amosaxer</b></div>
+        </a>
+      </div>
+      <form id="contactForm">
+        <h3>Send me a message</h3>
+        <label for="name">Your name</label>
+        <input id="name" type="text" required placeholder="Your name">
+        <label for="msg">Message</label>
+        <textarea id="msg" required placeholder="How can I help you?"></textarea>
+        <button class="btn primary" type="submit">Send via Email ✉️</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<footer>Made with <b>♥</b> and lots of ☕ by Amos Axer · © <span id="year"></span></footer>
+
+<script>
+  var words = ["Student Developer", "Website Builder", "Learning in Public", "Future Software Engineer"];
+  var w = 0, c = 0, del = false, el = document.getElementById("typing");
+  function type() {
+    var word = words[w];
+    el.textContent = word.substring(0, c);
+    if (!del && c < word.length) { c++; setTimeout(type, 90); }
+    else if (!del) { del = true; setTimeout(type, 1400); }
+    else if (c > 0) { c--; setTimeout(type, 45); }
+    else { del = false; w = (w + 1) % words.length; setTimeout(type, 300); }
+  }
+  type();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add("show");
+        e.target.querySelectorAll(".bar span").forEach(function (b) { b.style.width = b.dataset.w + "%"; });
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function (s) { io.observe(s); });
+
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("name").value;
+    var msg = document.getElementById("msg").value;
+    window.location.href = "mailto:chrismos137@gmail.com?subject=" + encodeURIComponent("Portfolio message from " + name) + "&body=" + encodeURIComponent(msg);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
